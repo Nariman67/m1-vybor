@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>М1 Авто: три первых экрана на выбор</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0d0e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="switch" aria-label="Варианты первого экрана">
+  <button data-v="1"><b>1</b> Ворота</button>
+  <button data-v="2"><b>2</b> Рентген</button>
+  <button data-v="3"><b>3</b> Снежинка</button>
+</nav>
+
+<header class="bar">
+  <span class="bar-open" id="openNow"></span>
+  <span class="logo">М1 <b>АВТО</b></span>
+  <a class="bar-tel" href="tel:+79207777411">+7 920 777‑74‑11</a>
+</header>
+
+<main>
+<!-- 1. Ворота поднимаются, изнутри бьёт свет -->
+<section class="v v1" id="v1" hidden>
+  <div class="scene">
+    <img class="pic on" alt="Открытые ворота автосервиса, внутри тёплый свет и машина">
+    <img class="pic off" alt="">
+    <div class="hole"><div class="door"><span>М1 <b>АВТО</b></span></div></div>
+  </div>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <h1>Заезжайте. <br>Разберёмся.</h1>
+  <div class="foot">
+    <p class="say">Сначала покажем поломку и&nbsp;назовём цену. Потом чиним</p>
+    <div class="btns"><button class="btn" data-book>Записаться</button><a class="btn btn-line" href="tel:+79207777411">Позвонить</a></div>
+    <p class="proof"><span><i>Рейтинг </i><b>5,0</b> в&nbsp;2ГИС</span><span>Батырая, 12/3</span><span><i>Без выходных </i><em>с </em><b>10</b> до&nbsp;<b>20</b></span></p>
+  </div>
+</section>
+
+<!-- 2. Первый экран сразу спрашивает, что случилось -->
+<section class="v v2" id="v2" hidden>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="lamps" aria-hidden="true"></div>
+  <div class="cam"><div class="car">
+    <img class="solid" src="img/top.webp" alt="">
+    <div class="ray"><img src="img/ray.webp" alt="Машина на рентгене: мотор, коробка, подвеска, тормоза"><div class="mult"></div></div>
+    <i class="beam"></i>
+  </div></div>
+  <div class="ask"><h1>Что с&nbsp;машиной?</h1><p class="say">Нажмите, что беспокоит. Скажем, можно ли ехать</p></div>
+  <div class="side l"></div><div class="side r"></div>
+  <div class="diag" hidden></div>
+  <p class="proof"><span><i>Рейтинг </i><b>5,0</b> в&nbsp;2ГИС</span><span>Батырая, 12/3</span><span><i>Без выходных </i><em>с </em><b>10</b> до&nbsp;<b>20</b></span></p>
+</section>
+
+<!-- 3. Снежинка, собранная из деталей -->
+<section class="v v3" id="v3" hidden>
+  <canvas class="flake" aria-label="Снежинка из ключей, клапанов, свечей и шестерён"></canvas>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <h1><span>Разберём.</span><span>Соберём.</span></h1>
+  <div class="foot">
+    <p class="say">Покажем поломку и&nbsp;цену до&nbsp;ремонта. Решаете вы</p>
+    <div class="btns"><button class="btn" data-book>Записаться</button><a class="btn btn-line" href="tel:+79207777411">Позвонить</a></div>
+    <p class="proof"><span><i>Рейтинг </i><b>5,0</b> в&nbsp;2ГИС</span><span>Батырая, 12/3</span><span><i>Без выходных </i><em>с </em><b>10</b> до&nbsp;<b>20</b></span></p>
+  </div>
+</section>
+</main>
+
+<dialog class="book" id="book" aria-labelledby="bookH">
+  <form id="bookForm" novalidate>
+    <button type="button" class="x" aria-label="Закрыть">×</button>
+    <h2 id="bookH">Запись в&nbsp;М1 Авто</h2>
+    <div class="chips" id="bDays" role="group" aria-label="День"></div>
+    <div class="chips" id="bSlots" role="group" aria-label="Время"></div>
+    <label>Что с машиной<input name="car" placeholder="Audi A6, стучит спереди" autocomplete="off"></label>
+    <label>Ваш телефон<input name="tel" type="tel" inputmode="tel" placeholder="+7" autocomplete="tel"></label>
+    <p class="err" id="bErr" role="alert"></p>
+    <button class="btn" type="submit">Записаться</button>
+  </form>
+  <div class="done" id="bookDone" hidden></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
